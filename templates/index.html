@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScamShield – Online Scam Awareness Chatbot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- A. Header Section -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="#home" class="brand">
+                <div class="logo-icon" aria-hidden="true">
+                    <!-- Shield SVG Icon -->
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        <path d="M9 12l2 2 4-4"></path>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <span class="site-title">ScamShield</span>
+                    <span class="site-subtitle">Your Smart Online Scam Awareness Assistant</span>
+                </div>
+            </a>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation">
+                ☰
+            </button>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#home">Home</a>
+                <a href="#chatbot-section">AI Assistant</a>
+                <a href="#check-message">Check Message</a>
+                <a href="#safety-tips">Safety Tips</a>
+                <a href="#about">About</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- B. Welcome Section -->
+        <section id="home" class="hero-section">
+            <div class="container hero-content">
+                <div class="hero-badge">🛡️ Cybersecurity & Digital Fraud Awareness</div>
+                <h1>"Welcome to ScamShield! Stay alert, stay safe. I am here to help you identify suspicious online messages and protect yourself from digital scams."</h1>
+                <p class="hero-description">
+                    Designed for students, families, and everyday internet users, ScamShield helps you understand modern cyber traps—from fake KYC texts and UPI frauds to phishing links—and gives instant, easy-to-understand risk warnings before you click or pay.
+                </p>
+                <div class="hero-actions">
+                    <a href="#chatbot-section" class="btn btn-primary">Get Started</a>
+                    <a href="#check-message" class="btn btn-outline">Scan a Suspicious Message</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Grid: Chatbot + Suspicious Message Checker -->
+        <section class="dashboard-section">
+            <div class="container dashboard-grid">
+
+                <!-- C. Chatbot Section -->
+                <div id="chatbot-section" class="card chatbot-card">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <span class="icon-badge">💬</span>
+                            <div>
+                                <h2>ScamShield Awareness Chatbot</h2>
+                                <p>Ask about OTP fraud, fake jobs, UPI scams, phishing & more</p>
+                            </div>
+                        </div>
+                        <button type="button" id="clearChatBtn" class="btn btn-small btn-danger-outline" title="Clear conversation">
+                            Clear Chat
+                        </button>
+                    </div>
+
+                    <!-- Quick Topic Chips -->
+                    <div class="quick-prompts">
+                        <button type="button" class="chip" onclick="sendQuickPrompt('Tell me about OTP scams')">🔐 OTP Scams</button>
+                        <button type="button" class="chip" onclick="sendQuickPrompt('How does banking fraud happen?')">🏦 Banking Fraud</button>
+                        <button type="button" class="chip" onclick="sendQuickPrompt('Explain fake job offers')">💼 Fake Jobs</button>
+                        <button type="button" class="chip" onclick="sendQuickPrompt('What is UPI payment fraud?')">💳 UPI Fraud</button>
+                        <button type="button" class="chip" onclick="sendQuickPrompt('How to spot phishing links?')">🎣 Phishing Links</button>
+                        <button type="button" class="chip" onclick="sendQuickPrompt('Explain lottery scams')">🎁 Lottery Scams</button>
+                        <button type="button" class="chip" onclick="sendQuickPrompt('What are WhatsApp scams?')">📱 WhatsApp Scams</button>
+                        <button type="button" class="chip" onclick="sendQuickPrompt('Tell me about social media scams')">🌐 Social Media</button>
+                    </div>
+
+                    <!-- Chat Messages Window -->
+                    <div id="chatWindow" class="chat-window" aria-live="polite">
+                        <div class="message bot-message">
+                            <div class="avatar">🛡️</div>
+                            <div class="bubble">
+                                <strong>ScamShield Assistant</strong>
+                                <p>Hello! 👋 Welcome to ScamShield. Ask me anything about online frauds—such as <em>OTP scams, banking KYC fraud, lottery scams, fake job offers, phishing links, UPI payment fraud, WhatsApp scams,</em> or <em>social media scams</em>.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chat Input Form -->
+                    <form id="chatForm" class="chat-input-area">
+                        <input
+                            type="text"
+                            id="chatInput"
+                            placeholder="Ask a question (e.g., How do fake job scams work?)..."
+                            autocomplete="off"
+                            required
+                        >
+                        <button type="submit" id="sendBtn" class="btn btn-primary">Send</button>
+                    </form>
+                </div>
+
+                <!-- D. Check Suspicious Message Section -->
+                <div id="check-message" class="card scanner-card">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <span class="icon-badge">🔍</span>
+                            <div>
+                                <h2>Check Suspicious Message</h2>
+                                <p>Paste any SMS, WhatsApp text, or email to scan for scam indicators</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form id="scannerForm" class="scanner-form">
+                        <label for="suspiciousText" class="sr-only">Paste suspicious message</label>
+                        <textarea
+                            id="suspiciousText"
+                            rows="6"
+                            placeholder="Paste the suspicious SMS, WhatsApp message, or email here...
+
+Example: 'URGENT: Your bank account will be blocked within 24 hours! Update your KYC immediately at http://bit.ly/bank-kyc-verify and share your OTP.'"
+                        ></textarea>
+
+                        <div class="sample-btns">
+                            <span>Try sample:</span>
+                            <button type="button" class="sample-btn" onclick="loadSample('low')">Low Risk</button>
+                            <button type="button" class="sample-btn" onclick="loadSample('medium')">Medium Risk</button>
+                            <button type="button" class="sample-btn" onclick="loadSample('high')">High Risk</button>
+                            <button type="button" class="sample-btn clear-text-btn" onclick="clearScanner()">Clear</button>
+                        </div>
+
+                        <button type="submit" id="checkMessageBtn" class="btn btn-primary btn-full">
+                            🛡️ Check Message
+                        </button>
+                    </form>
+
+                    <!-- E. Risk Result Display Card -->
+                    <div id="resultCard" class="result-card hidden" aria-live="polite">
+                        <div id="riskBanner" class="risk-banner">
+                            <span id="riskDot" class="risk-dot"></span>
+                            <div>
+                                <div id="riskLevelTitle" class="risk-level-title">RISK LEVEL</div>
+                                <div id="riskSummaryText" class="risk-summary-text">Analysis summary</div>
+                            </div>
+                        </div>
+
+                        <div class="result-section">
+                            <h4>🚩 Detected Suspicious Keywords & Patterns</h4>
+                            <div id="detectedKeywordsList" class="keyword-tags"></div>
+                        </div>
+
+                        <div class="result-section">
+                            <h4>🧐 Why This Message May Be Suspicious</h4>
+                            <ul id="reasonsList" class="result-list"></ul>
+                        </div>
+
+                        <div class="result-section">
+                            <h4>✅ Recommended Safety Actions</h4>
+                            <ul id="recommendationsList" class="result-list"></ul>
+                        </div>
+
+                        <div id="resultDisclaimer" class="result-disclaimer"></div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- F. Safety Tips Section -->
+        <section id="safety-tips" class="tips-section">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>Essential Cyber Safety Rules</h2>
+                    <p>Follow these 8 golden rules to protect your money, identity, and digital accounts.</p>
+                </div>
+
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <div class="tip-number">01</div>
+                        <div class="tip-icon">🔐</div>
+                        <h3>Never share your OTP.</h3>
+                        <p>One-Time Passwords are the keys to your bank account. Banks, delivery agents, and customer support never ask for your OTP.</p>
+                    </div>
+
+                    <div class="tip-card">
+                        <div class="tip-number">02</div>
+                        <div class="tip-icon">🔑</div>
+                        <h3>Never reveal your banking password.</h3>
+                        <p>Keep your net banking passwords, ATM PIN, UPI PIN, and card CVV strictly private. Never write them down or share them over phone or chat.</p>
+                    </div>
+
+                    <div class="tip-card">
+                        <div class="tip-number">03</div>
+                        <div class="tip-icon">🔗</div>
+                        <h3>Avoid clicking unknown links.</h3>
+                        <p>Shortened URLs and unfamiliar links in SMS or WhatsApp messages can lead to fake phishing websites or install harmful malware on your device.</p>
+                    </div>
+
+                    <div class="tip-card">
+                        <div class="tip-number">04</div>
+                        <div class="tip-icon">🎁</div>
+                        <h3>Verify unexpected prize announcements.</h3>
+                        <p>Be skeptical of messages claiming you won a lottery, cashback, or gift you never entered—especially if they ask for taxes or fees first.</p>
+                    </div>
+
+                    <div class="tip-card">
+                        <div class="tip-number">05</div>
+                        <div class="tip-icon">💼</div>
+                        <h3>Never pay money for suspicious job offers.</h3>
+                        <p>Genuine employers pay you for your work. Reject any "work-from-home" or part-time job that demands a registration fee or security deposit.</p>
+                    </div>
+
+                    <div class="tip-card">
+                        <div class="tip-number">06</div>
+                        <div class="tip-icon">🏦</div>
+                        <h3>Use official websites for banking services.</h3>
+                        <p>Always type your bank's official web address directly into the browser or use verified apps from official app stores rather than search ads or links.</p>
+                    </div>
+
+                    <div class="tip-card">
+                        <div class="tip-number">07</div>
+                        <div class="tip-icon">⏳</div>
+                        <h3>Do not trust urgent payment requests without verification.</h3>
+                        <p>Scammers create panic by pretending to be a friend in trouble, a courier company, or police. Always call the person directly to verify.</p>
+                    </div>
+
+                    <div class="tip-card">
+                        <div class="tip-number">08</div>
+                        <div class="tip-icon">🚨</div>
+                        <h3>Report suspected cybercrime.</h3>
+                        <p>If you spot a scam or lose money, report it immediately to your bank, local police, or national cybercrime helpline (e.g., dial 1930 or visit cybercrime.gov.in).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- G. About Section -->
+        <section id="about" class="about-section">
+            <div class="container">
+                <div class="about-card">
+                    <div class="about-content">
+                        <span class="hero-badge">About the Project</span>
+                        <h2>Empowering Everyone Against Digital Fraud</h2>
+                        <p>
+                            <strong>ScamShield</strong> is an educational cybersecurity awareness platform built to help students, senior citizens, and everyday digital users recognize online scams before falling victim to them.
+                        </p>
+                        <p>
+                            As digital payments and messaging platforms grow, scammers constantly invent new social-engineering tricks—using fear, urgency, and fake rewards to manipulate people. ScamShield combines an interactive Q&A assistant with a rule-based suspicious message analyzer so anyone can learn common red flags and develop safe online habits in a simple, jargon-free way.
+                        </p>
+                    </div>
+                    <div class="about-highlights">
+                        <div class="highlight-box">
+                            <strong>100% Local & Private</strong>
+                            <span>Analyzes pasted messages locally using rule-based Python logic without external paid APIs.</span>
+                        </div>
+                        <div class="highlight-box">
+                            <strong>Instant Red-Flag Detection</strong>
+                            <span>Highlights urgent language, suspicious URLs, credential requests, and financial bait.</span>
+                        </div>
+                        <div class="highlight-box">
+                            <strong>Student & Community Friendly</strong>
+                            <span>Clear explanations and actionable safety steps designed for practical everyday awareness.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- H. Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <p class="footer-title">🛡️ ScamShield – Stay Alert, Stay Safe.</p>
+            <p class="footer-disclaimer">
+                <strong>Cybersecurity Awareness Disclaimer:</strong> ScamShield is designed for educational and awareness purposes only. Its message scanner uses keyword and pattern matching to provide preliminary risk indicators and cannot guarantee that any message is completely safe or definitively fraudulent. Always verify critical communications through official channels.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Frontend Interactivity Script -->
+    <script>
+        // Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+        const navLinks = document.getElementById("navLinks");
+
+        mobileMenuBtn.addEventListener("click", () => {
+            navLinks.classList.toggle("active");
+        });
+
+        // Close mobile menu when a link is clicked
+        document.querySelectorAll(".nav-links a").forEach(link => {
+            link.addEventListener("click", () => {
+                navLinks.classList.remove("active");
+            });
+        });
+
+        // Chatbot Functionality
+        const chatForm = document.getElementById("chatForm");
+        const chatInput = document.getElementById("chatInput");
+        const chatWindow = document.getElementById("chatWindow");
+        const clearChatBtn = document.getElementById("clearChatBtn");
+
+        function formatBotText(text) {
+            // Safely escape HTML first, then format bold (**text**), italic (*text*), and newlines
+            let escaped = text
+                .replace(/&/g, "&")
+                .replace(/</g, "<")
+                .replace(/>/g, ">");
+            escaped = escaped.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
+            escaped = escaped.replace(/\*(.*?)\*/g, "<em>$1</em>");
+            escaped = escaped.replace(/\n/g, "<br>");
+            return escaped;
+        }
+
+        function appendMessage(sender, text) {
+            const msgDiv = document.createElement("div");
+            msgDiv.className = sender === "user" ? "message user-message" : "message bot-message";
+
+            const avatar = document.createElement("div");
+            avatar.className = "avatar";
+            avatar.textContent = sender === "user" ? "👤" : "🛡️";
+
+            const bubble = document.createElement("div");
+            bubble.className = "bubble";
+
+            if (sender === "bot") {
+                bubble.innerHTML = `<strong>ScamShield Assistant</strong><p>${formatBotText(text)}</p>`;
+            } else {
+                const label = document.createElement("strong");
+                label.textContent = "You";
+                const para = document.createElement("p");
+                para.textContent = text;
+                bubble.appendChild(label);
+                bubble.appendChild(para);
+            }
+
+            msgDiv.appendChild(avatar);
+            msgDiv.appendChild(bubble);
+            chatWindow.appendChild(msgDiv);
+
+            // Auto-scroll to latest message
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+        }
+
+        async function handleSendMessage(messageText) {
+            const trimmed = messageText.trim();
+            if (!trimmed) return;
+
+            appendMessage("user", trimmed);
+            chatInput.value = "";
+
+            try {
+                const response = await fetch("/api/chat", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ message: trimmed })
+                });
+
+                const data = await response.json();
+                appendMessage("bot", data.reply || "Sorry, I could not process that request.");
+            } catch (error) {
+                appendMessage("bot", "⚠️ Connection error. Please make sure the Flask server is running.");
+            }
+        }
+
+        chatForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            handleSendMessage(chatInput.value);
+        });
+
+        function sendQuickPrompt(promptText) {
+            handleSendMessage(promptText);
+        }
+
+        clearChatBtn.addEventListener("click", () => {
+            chatWindow.innerHTML = `
+                <div class="message bot-message">
+                    <div class="avatar">🛡️</div>
+                    <div class="bubble">
+                        <strong>ScamShield Assistant</strong>
+                        <p>Chat cleared! 👋 Ask me anything about online frauds—such as <em>OTP scams, banking KYC fraud, lottery scams, fake job offers, phishing links, UPI payment fraud, WhatsApp scams,</em> or <em>social media scams</em>.</p>
+                    </div>
+                </div>
+            `;
+        });
+
+        // Suspicious Message Checker Functionality
+        const scannerForm = document.getElementById("scannerForm");
+        const suspiciousText = document.getElementById("suspiciousText");
+        const resultCard = document.getElementById("resultCard");
+        const riskBanner = document.getElementById("riskBanner");
+        const riskLevelTitle = document.getElementById("riskLevelTitle");
+        const riskSummaryText = document.getElementById("riskSummaryText");
+        const detectedKeywordsList = document.getElementById("detectedKeywordsList");
+        const reasonsList = document.getElementById("reasonsList");
+        const recommendationsList = document.getElementById("recommendationsList");
+        const resultDisclaimer = document.getElementById("resultDisclaimer");
+
+        function loadSample(level) {
+            const samples = {
+                low: "Hi Aarav, are we still meeting at the college library at 4 PM today for our group project discussion? Let me know!",
+                medium: "Congratulations! You have been selected for a part time job work from home opportunity. Earn daily up to Rs. 3000. Message us on Telegram immediately for details.",
+                high: "URGENT FINAL NOTICE: Your bank account will be suspended within 24 hours due to incomplete KYC! Click http://bit.ly/verify-kyc-now and share your OTP and ATM PIN immediately to avoid account blocked."
+            };
+            suspiciousText.value = samples[level] || "";
+        }
+
+        function clearScanner() {
+            suspiciousText.value = "";
+            resultCard.classList.add("hidden");
+        }
+
+        scannerForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const message = suspiciousText.value.trim();
+
+            if (!message) {
+                alert("Please paste or type a suspicious message first.");
+                suspiciousText.focus();
+                return;
+            }
+
+            try {
+                const response = await fetch("/api/check-message", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ message })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    alert(data.error || "Unable to analyze message.");
+                    return;
+                }
+
+                // Update Risk Banner styling
+                riskBanner.className = "risk-banner risk-" + data.risk_code;
+                riskLevelTitle.textContent = data.risk_level;
+                riskSummaryText.textContent = data.risk_summary;
+
+                // Populate Detected Keywords
+                detectedKeywordsList.innerHTML = "";
+                if (data.detected_keywords && data.detected_keywords.length > 0) {
+                    data.detected_keywords.forEach(kw => {
+                        const span = document.createElement("span");
+                        span.className = "keyword-tag tag-" + data.risk_code;
+                        span.textContent = kw;
+                        detectedKeywordsList.appendChild(span);
+                    });
+                } else {
+                    const span = document.createElement("span");
+                    span.className = "keyword-tag tag-none";
+                    span.textContent = "None detected";
+                    detectedKeywordsList.appendChild(span);
+                }
+
+                // Populate Reasons
+                reasonsList.innerHTML = "";
+                data.reasons.forEach(reason => {
+                    const li = document.createElement("li");
+                    li.textContent = reason;
+                    reasonsList.appendChild(li);
+                });
+
+                // Populate Recommendations
+                recommendationsList.innerHTML = "";
+                data.recommendations.forEach(rec => {
+                    const li = document.createElement("li");
+                    li.textContent = rec;
+                    recommendationsList.appendChild(li);
+                });
+
+                // Populate Mandatory Disclaimer
+                resultDisclaimer.textContent = data.disclaimer;
+
+                // Show Result Card smoothly
+                resultCard.classList.remove("hidden");
+                resultCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+            } catch (error) {
+                alert("Error connecting to the backend server. Please ensure app.py is running.");
+            }
+        });
+    </script>
+</body>
+</html>
